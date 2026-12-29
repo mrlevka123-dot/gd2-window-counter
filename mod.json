@@ -7,10 +7,5 @@
   "developer": "OpenCode",
   "description": "Independent reimplementation of a frame-window counter for GD 2.2091: subframe/CBF counting, presets, manual graph, notes, renders.",
   "tags": ["gameplay", "utility", "replay", "tools"],
-  "dependencies": {
-    "geode.node-ids": ">=1.24.0-beta.1",
-    "geode.custom-keybinds": ">=1.4.0",
-    "geode.binding-utils": ">=1.3.0"
-  },
   "resources": { "files": [] }
 }
