@@ -13,13 +13,6 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build with Geode SDK
-        uses: geode-sdk/build-action@main
+        uses: geode-sdk/build-geode-mod@main
         with:
           combine: true
-
-      - name: Upload .geode artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: gd2-window-counter
-          path: build/*.geode
-          if-no-files-found: error
