@@ -1,17 +1,6 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.25 FATAL_ERROR)
 
-if(DEFINED ENV{GEODE_SDK_DIR})
-    set(GEODE_SDK_DIR "$ENV{GEODE_SDK_DIR}")
-elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Geode")
-    set(GEODE_SDK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Geode")
-else()
-    set(GEODE_SDK_DIR "D:/GeodeSDK")
-endif()
-
-list(APPEND CMAKE_MODULE_PATH "${GEODE_SDK_DIR}/cmake")
-include(GeodeMod)
-
-project(FrameWindowCounter VERSION 1.0.0 LANGUAGES CXX)
+project(FrameWindowCounter VERSION 1.0.0 LANGUAGES CXX C)
 
 add_library(${PROJECT_NAME} SHARED
     src/main.cpp
@@ -21,4 +10,14 @@ add_library(${PROJECT_NAME} SHARED
     src/overlay.cpp
 )
 
-geode_mod(${PROJECT_NAME} SOURCES ${PROJECT_NAME})
+target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_20)
+
+if (NOT DEFINED ENV{GEODE_SDK})
+    message(FATAL_ERROR "GEODE_SDK environment variable is not set. Run `geode sdk install` and restart your shell.")
+endif()
+
+file(TO_CMAKE_PATH "$ENV{GEODE_SDK}" GEODE_SDK_DIR)
+
+add_subdirectory(${GEODE_SDK_DIR} ${CMAKE_BINARY_DIR}/geode-sdk)
+
+setup_geode_mod(${PROJECT_NAME})
