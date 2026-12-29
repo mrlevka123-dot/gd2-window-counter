@@ -1,0 +1,283 @@
+{
+  "editor-format": 3,
+  "content": [
+    {
+      "type": "section", "title": "Counting", "collapsed": false,
+      "items": [
+        { "type": "dropdown", "id": "accuracyPreset", "name": "Accuracy Preset",
+          "description": "Balanced is a good default. Accurate improves edge cases. Absolute uses the slowest, deepest search.",
+          "options": [
+            { "name": "Balanced", "value": 0 },
+            { "name": "Accurate", "value": 1 },
+            { "name": "Absolute", "value": 2 }
+          ], "default": 0 },
+        { "type": "bool", "id": "cbfMode", "name": "CBF Mode",
+          "description": "Count CBF-style subframe windows instead of whole frames.", "default": false },
+        { "type": "int", "id": "pastInputs", "name": "Check Past Input Depth",
+          "description": "How many inputs ahead dependencies are checked. Values above 5 may destabilize.",
+          "default": 1, "min": 0, "max": 5 },
+        { "type": "bool", "id": "dependentPairSearch", "name": "Dependent Pair Search",
+          "description": "Search for dependent input pairs. Automatic in the Absolute preset.", "default": false },
+        { "type": "bool", "id": "edgeCheck", "name": "Check Window Edges",
+          "description": "Check whether a window can be widened by retiming the following input slightly.", "default": true },
+        { "type": "bool", "id": "spamClearance", "name": "Spam Clearance",
+          "description": "Give spam inputs correct clearance instead of excess room.", "default": true },
+        { "type": "float", "id": "spamMinCps", "name": "Spam Min CPS",
+          "description": "Minimum clicks per second treated as spam.", "default": 9.0, "min": 1.0, "max": 30.0 },
+        { "type": "bool", "id": "waveSpamFix", "name": "Improved WAVE Spam",
+          "description": "More accurate counting around high-CPS wave spam corridors.", "default": true },
+        { "type": "bool", "id": "doubleclickFix", "name": "Doubleclick Fix",
+          "description": "Prevent double-clicks from breaking replay counting.", "default": true },
+        { "type": "bool", "id": "countWave", "name": "Count WAVE",
+          "description": "Count wave gamemode windows on Accurate and Absolute.", "default": true },
+        { "type": "bool", "id": "shipReleases", "name": "Ship Releases",
+          "description": "Always count ship releases.", "default": true },
+        { "type": "bool", "id": "orbAwareReleaseSkip", "name": "Orb Aware Release Skip",
+          "description": "Do not count robot releases that occur after an orb.", "default": true },
+        { "type": "bool", "id": "shipSteering", "name": "Ship Steering",
+          "description": "Analyze ship steering inputs.", "default": true },
+        { "type": "bool", "id": "deepShipSim", "name": "Deep Ship Sim",
+          "description": "Try nearly every setup of the next 5 ship inputs and keep the most common window. Requires Physics Sim.", "default": false },
+        { "type": "bool", "id": "isolatedShifts", "name": "Isolated Shifts",
+          "description": "Allow independent frame shifts per window.", "default": true },
+        { "type": "bool", "id": "jointSetupSweep", "name": "Joint Setup Sweep",
+          "description": "Sweep all inputs in a setup jointly for shared windows.", "default": true },
+        { "type": "bool", "id": "entrySweep", "name": "Entry Sweep",
+          "description": "Sweep entry frames to catch hidden windows.", "default": true },
+        { "type": "bool", "id": "countRange", "name": "Count Range",
+          "description": "Only count windows between a percentage range of the level.", "default": false },
+        { "type": "float", "id": "rangeFrom", "name": "Range From %", "default": 0.0, "min": 0.0, "max": 100.0 },
+        { "type": "float", "id": "rangeTo", "name": "Range To %", "default": 100.0, "min": 0.0, "max": 100.0 },
+        { "type": "bool", "id": "fromStart", "name": "Count From Start",
+          "description": "Start counting at the beginning instead of the last checkpoint.", "default": false }
+      ]
+    },
+    {
+      "type": "section", "title": "Manual", "collapsed": false,
+      "items": [
+        { "type": "bool", "id": "manualPlaceholder1f", "name": "Placeholder 1f Windows",
+          "description": "Apply placeholder 1-frame windows to every input for manual editing.", "default": false },
+        { "type": "float", "id": "manualGraphZoom", "name": "Graph Zoom",
+          "description": "Zoom level of the manual counting graph.", "default": 1.0, "min": 0.25, "max": 8.0 },
+        { "type": "int", "id": "manualInputHz", "name": "Input Hz", "default": 2400, "min": 60, "max": 9600 },
+        { "type": "int", "id": "manualGraphHz", "name": "Graph Hz", "default": 480, "min": 30, "max": 960 },
+        { "type": "float", "id": "manualSpeed", "name": "Playback Speed", "default": 50.0, "min": 1.0, "max": 200.0 },
+        { "type": "bool", "id": "manualSpeedOn", "name": "Enable Speed Control", "default": false },
+        { "type": "bool", "id": "manualLoop", "name": "Loop", "default": true },
+        { "type": "float", "id": "manualLoopDelay", "name": "Loop Delay (s)", "default": 0.5, "min": 0.0, "max": 5.0 },
+        { "type": "int", "id": "manualMoveTicks", "name": "Move Ticks", "default": 1, "min": 1, "max": 100 },
+        { "type": "int", "id": "manualMoveSubticks", "name": "Move Subticks", "default": 1, "min": 1, "max": 100 },
+        { "type": "float", "id": "manualTextScale", "name": "Text Scale", "default": 1.0, "min": 0.5, "max": 3.0 },
+        { "type": "int", "id": "manualStartPercent", "name": "Manual Start %", "default": 0, "min": 0, "max": 100 },
+        { "type": "bool", "id": "manualDeleteInputs", "name": "Allow Deleting Inputs",
+          "description": "Show a button to delete a macro input from the manual graph (for scrubbing disconnected releases).", "default": true }
+      ]
+    },
+    {
+      "type": "section", "title": "Bands & Markers", "collapsed": false,
+      "items": [
+        { "type": "bool", "id": "showBands", "name": "Show Bands", "default": true },
+        { "type": "bool", "id": "showMarkers", "name": "Show Markers", "default": true },
+        { "type": "bool", "id": "showComments", "name": "Show Comments", "default": true },
+        { "type": "bool", "id": "autoComments", "name": "Auto Apply Comments",
+          "description": "Automatically apply comments to specific windows, including sawtooth CBF detection.", "default": true },
+        { "type": "bool", "id": "sawtoothDetection", "name": "Sawtooth Detection",
+          "description": "Detect sawtooth CBF windows and annotate them.", "default": true },
+        { "type": "bool", "id": "markerColors", "name": "Marker Colors",
+          "description": "Use separate marker colors distinct from band colors.", "default": true },
+        { "type": "bool", "id": "revealBands", "name": "Reveal Bands",
+          "description": "Hide each band in the HUD until you pass its first input.", "default": false },
+        { "type": "float", "id": "commentHold", "name": "Comment Hold (s)", "default": 2.0, "min": 0.0, "max": 10.0 },
+        { "type": "float", "id": "commentFade", "name": "Comment Fade (s)", "default": 0.5, "min": 0.0, "max": 5.0 },
+        { "type": "int", "id": "labelWindow", "name": "Window Label", "default": 1, "min": 0, "max": 3 },
+        { "type": "int", "id": "labelCbf", "name": "CBF Label", "default": 0, "min": 0, "max": 2 },
+        { "type": "int", "id": "subframeDecimals", "name": "Subframe Decimals", "default": 3, "min": 0, "max": 6 },
+        { "type": "bool", "id": "showTiming", "name": "Show Timing", "default": true },
+        { "type": "bool", "id": "showPrecision", "name": "Show Precision", "default": true },
+        { "type": "bool", "id": "showHzReadout", "name": "Show Hz Readout", "default": true },
+        { "type": "bool", "id": "scaledUnits", "name": "Scaled Units", "default": false },
+        { "type": "bool", "id": "notationCompress", "name": "Compress Notation",
+          "description": "Compress long notation runs, e.g. 2.34!(21).", "default": true },
+        { "type": "int", "id": "notationThreshold", "name": "Notation Threshold", "default": 8, "min": 2, "max": 50 }
+      ]
+    },
+    {
+      "type": "section", "title": "Fonts", "collapsed": false,
+      "items": [
+        { "type": "string", "id": "hudFont", "name": "HUD Font",
+          "description": "Font used for HUD and marker text. Accepts level-editor fonts plus imported .otf/.ttc/.otc files.", "default": "" },
+        { "type": "bool", "id": "fontPickerEnabled", "name": "Font Picker",
+          "description": "Enable the font picker to browse fonts available in the level editor.", "default": true }
+      ]
+    },
+    {
+      "type": "section", "title": "Sound", "collapsed": false,
+      "items": [
+        { "type": "int", "id": "soundPercent", "name": "Sound Volume", "default": 100, "min": 0, "max": 100 },
+        { "type": "dropdown", "id": "soundPack", "name": "Sound Pack",
+          "description": "0=Default, 1=Antics (NaN-style window sounds), 2=Custom.",
+          "options": [
+            { "name": "Default", "value": 0 },
+            { "name": "Antics", "value": 1 },
+            { "name": "Custom", "value": 2 }
+          ], "default": 0 },
+        { "type": "bool", "id": "swifts", "name": "Swift Sounds", "default": true },
+        { "type": "bool", "id": "multiclickSounds", "name": "Multiclick Sounds", "default": true }
+      ]
+    },
+    {
+      "type": "section", "title": "Precision", "collapsed": false,
+      "items": [
+        { "type": "bool", "id": "wideWindowPrecision", "name": "Wide Window Precision",
+          "description": "Precision % that also accounts for windows outside your bands.", "default": false },
+        { "type": "bool", "id": "showPrecisionReadout", "name": "Precision Readout", "default": true }
+      ]
+    },
+    {
+      "type": "section", "title": "Performance", "collapsed": false,
+      "items": [
+        { "type": "int", "id": "workers", "name": "Workers", "default": 4, "min": 1, "max": 32 },
+        { "type": "bool", "id": "spareRam", "name": "Spare RAM",
+          "description": "Run extra instances off free RAM at lower priority for devices with few free cores.", "default": false },
+        { "type": "bool", "id": "adaptiveBudget", "name": "Adaptive Budget", "default": true },
+        { "type": "float", "id": "budgetMs", "name": "Frame Budget (ms)", "default": 8.0, "min": 1.0, "max": 100.0 },
+        { "type": "int", "id": "turboBudgetMs", "name": "Turbo Budget (ms)", "default": 400, "min": 50, "max": 2000 },
+        { "type": "int", "id": "stepBatch", "name": "Step Batch", "default": 50, "min": 1, "max": 500 },
+        { "type": "int", "id": "budgetSharePercent", "name": "Budget Share %", "default": 35, "min": 1, "max": 100 },
+        { "type": "int", "id": "maxBudgetMs", "name": "Max Budget (ms)", "default": 60, "min": 5, "max": 500 },
+        { "type": "bool", "id": "batchPlayback", "name": "Batch Playback", "default": true },
+        { "type": "bool", "id": "realtimePlayback", "name": "Realtime Playback", "default": true },
+        { "type": "bool", "id": "skipDecoration", "name": "Skip Decoration",
+          "description": "Enable layout mode while counting for speed, then restore all decoration when the count ends.", "default": false },
+        { "type": "bool", "id": "layoutMode", "name": "Layout Mode",
+          "description": "Visual-only layout mode; can be toggled mid-level.", "default": false },
+        { "type": "bool", "id": "turbo", "name": "Turbo", "default": false },
+        { "type": "bool", "id": "physicsSim", "name": "Physics Sim (Experimental)",
+          "description": "Simulate game physics on separate threads, ~100-1500x faster for covered inputs. OFF by default.", "default": false }
+      ]
+    },
+    {
+      "type": "section", "title": "Replay & Echo", "collapsed": false,
+      "items": [
+        { "type": "dropdown", "id": "replayFormat", "name": "Replay Format",
+          "options": [
+            { "name": "Auto", "value": 0 },
+            { "name": "Echo v4", "value": 1 },
+            { "name": "Echo v5", "value": 2 },
+            { "name": "Echo v6", "value": 3 },
+            { "name": "GD Macro (.gdr2)", "value": 4 },
+            { "name": "Eclipse Macro (.tcm)", "value": 5 }
+          ], "default": 0 },
+        { "type": "bool", "id": "flip2PlayerControls", "name": "Flip 2P Controls",
+          "description": "Swap P1/P2 controls when Eclipse's flip option is enabled.", "default": false },
+        { "type": "bool", "id": "disableStartPositions", "name": "Disable Start Positions",
+          "description": "Disable all start positions before counting. Required for levels using start-position switchers.", "default": true },
+        { "type": "bool", "id": "rejoinStop", "name": "Stop On Rejoin", "default": true }
+      ]
+    },
+    {
+      "type": "section", "title": "Render", "collapsed": false,
+      "items": [
+        { "type": "int", "id": "videoWidth", "name": "Width", "default": 1920, "min": 640, "max": 3840 },
+        { "type": "int", "id": "videoHeight", "name": "Height", "default": 1080, "min": 360, "max": 2160 },
+        { "type": "int", "id": "videoFps", "name": "FPS", "default": 60, "min": 24, "max": 120 },
+        { "type": "int", "id": "videoBitrate", "name": "Bitrate (Mbps)", "default": 30, "min": 1, "max": 100 },
+        { "type": "dropdown", "id": "videoCodec", "name": "Codec",
+          "options": [
+            { "name": "H.264 AMF", "value": "h264_amf" },
+            { "name": "H.264 NVENC", "value": "h264_nvenc" },
+            { "name": "H.264 CPU", "value": "libx264" }
+          ], "default": "h264_amf" },
+        { "type": "dropdown", "id": "videoContainer", "name": "Container",
+          "options": [
+            { "name": "MP4", "value": "mp4" },
+            { "name": "MKV", "value": "mkv" },
+            { "name": "WebM", "value": "webm" }
+          ], "default": "mp4" },
+        { "type": "float", "id": "fadeIn", "name": "Fade In (s)", "default": 1.5, "min": 0.0, "max": 10.0 },
+        { "type": "float", "id": "fadeOut", "name": "Fade Out (s)", "default": 1.5, "min": 0.0, "max": 10.0 },
+        { "type": "float", "id": "afterEnd", "name": "After End (s)", "default": 5.0, "min": 0.0, "max": 30.0 },
+        { "type": "bool", "id": "useLevelName", "name": "Use Level Name", "default": true },
+        { "type": "bool", "id": "exitWhenDone", "name": "Exit When Done", "default": false },
+        { "type": "bool", "id": "macRenderWarning", "name": "Mac Render Warning",
+          "description": "Show a warning popup on macOS since rendering depends on bundled FFmpeg.", "default": true }
+      ]
+    },
+    {
+      "type": "section", "title": "Display Overlay", "collapsed": false,
+      "items": [
+        { "type": "bool", "id": "showHud", "name": "Show HUD", "default": true },
+        { "type": "bool", "id": "showWatermark", "name": "Show Watermark", "default": false },
+        { "type": "string", "id": "watermarkText", "name": "Watermark Text", "default": "Frame Window Counter" },
+        { "type": "int", "id": "watermarkSize", "name": "Watermark Size", "default": 10, "min": 6, "max": 48 },
+        { "type": "int", "id": "watermarkOpacity", "name": "Watermark Opacity %", "default": 30, "min": 0, "max": 100 },
+        { "type": "bool", "id": "countingOverlay", "name": "Counting Overlay", "default": false },
+        { "type": "bool", "id": "lockCamera", "name": "Lock Camera", "default": true },
+        { "type": "bool", "id": "hideSpawnEffects", "name": "Hide Spawn Effects", "default": true },
+        { "type": "bool", "id": "showLegTrail", "name": "Show Leg Trail", "default": true },
+        { "type": "bool", "id": "showSimTrail", "name": "Show Sim Trail",
+          "description": "Show all simulated legs from Physics Sim on the leg trail.", "default": false },
+        { "type": "bool", "id": "analysisVisuals", "name": "Analysis Visuals", "default": true },
+        { "type": "bool", "id": "showSetupRange", "name": "Show Setup Range", "default": true },
+        { "type": "bool", "id": "markSetupVarying", "name": "Mark Setup Varying", "default": false },
+        { "type": "bool", "id": "setupHoldModes", "name": "Setup Hold Modes", "default": true },
+        { "type": "bool", "id": "showDesynced", "name": "Show Desynced", "default": false },
+        { "type": "bool", "id": "statePlayerDiff", "name": "State Player Diff", "default": false },
+        { "type": "bool", "id": "traceLegs", "name": "Trace Legs", "default": false },
+        { "type": "bool", "id": "verbose", "name": "Verbose Logging", "default": false },
+        { "type": "bool", "id": "safeMode", "name": "Safe Mode", "default": true },
+        { "type": "bool", "id": "saveOnFinish", "name": "Save On Finish", "default": false },
+        { "type": "bool", "id": "disableStartPos", "name": "Disable Start Pos (legacy)", "default": false },
+        { "type": "bool", "id": "lockDelta", "name": "Lock Delta", "default": false },
+        { "type": "bool", "id": "syncAudio", "name": "Sync Audio", "default": true },
+        { "type": "int", "id": "syncAudioThreshold", "name": "Audio Sync Threshold", "default": 100, "min": 0, "max": 1000 },
+        { "type": "float", "id": "steerReactMs", "name": "Steer React (ms)", "default": 100.0, "min": 0.0, "max": 500.0 }
+      ]
+    },
+    {
+      "type": "section", "title": "Persistence", "collapsed": true,
+      "items": [
+        { "type": "bool", "id": "autoSave", "name": "Auto Save Sessions", "default": true },
+        { "type": "bool", "id": "spamSections", "name": "Spam Sections", "default": true },
+        { "type": "bool", "id": "spamSectionsClearance", "name": "Spam Sections Clearance", "default": true },
+        { "type": "bool", "id": "countWide", "name": "Count Wide", "default": false },
+        { "type": "int", "id": "sweepRange", "name": "Sweep Range", "default": 75, "min": 1, "max": 200 },
+        { "type": "int", "id": "recoveryRange", "name": "Recovery Range", "default": 2, "min": 0, "max": 20 },
+        { "type": "int", "id": "maxFrames", "name": "Max Frames", "default": 360, "min": 1, "max": 1000 },
+        { "type": "int", "id": "slack", "name": "Slack", "default": 2, "min": 0, "max": 20 },
+        { "type": "bool", "id": "subframeProbe", "name": "Subframe Probe", "default": true },
+        { "type": "bool", "id": "subframeBisect", "name": "Subframe Bisect", "default": true },
+        { "type": "bool", "id": "cbfTickGround", "name": "CBF Tick Ground", "default": true },
+        { "type": "int", "id": "cbfReadoutThreshold", "name": "CBF Readout Threshold", "default": 5, "min": 0, "max": 60 },
+        { "type": "int", "id": "cbfInputHz", "name": "CBF Input Hz", "default": 240000, "min": 1000, "max": 1000000 },
+        { "type": "bool", "id": "cbfOnlyCheck", "name": "CBF Only Check", "default": false },
+        { "type": "bool", "id": "fastRestore", "name": "Fast: Restore", "default": true },
+        { "type": "bool", "id": "fastSim", "name": "Fast: Sim", "default": true },
+        { "type": "bool", "id": "fastGpu", "name": "Fast: GPU", "default": false },
+        { "type": "bool", "id": "fastSkipDeco", "name": "Fast: Skip Deco", "default": true },
+        { "type": "bool", "id": "fullRangeSweep", "name": "Full Range Sweep", "default": false },
+        { "type": "bool", "id": "skipSwiftSpam", "name": "Skip Swift Spam", "default": false },
+        { "type": "bool", "id": "orbFollowThrough", "name": "Orb Follow Through", "default": true },
+        { "type": "bool", "id": "blendCbfColors", "name": "Blend CBF Colors", "default": true },
+        { "type": "bool", "id": "swiftLabels", "name": "Swift Labels", "default": true },
+        { "type": "int", "id": "subframeScanPercent", "name": "Subframe Scan %", "default": 2, "min": 0, "max": 100 },
+        { "type": "int", "id": "tightThreshold", "name": "Tight Threshold", "default": 4, "min": 0, "max": 20 },
+        { "type": "bool", "id": "algorithmAbsolute", "name": "Algorithm: Absolute", "default": false },
+        { "type": "int", "id": "algorithm", "name": "Algorithm (legacy)", "default": 1, "min": 0, "max": 5 }
+      ]
+    },
+    {
+      "type": "section", "title": "L*Star (Experimental)", "collapsed": true,
+      "items": [
+        { "type": "int", "id": "lstarRespawn", "name": "Respawn", "default": 0, "min": 0, "max": 10 },
+        { "type": "int", "id": "lstarTarget", "name": "Target", "default": 86400, "min": 0, "max": 100000 },
+        { "type": "int", "id": "lstarNerve", "name": "Nerve", "default": 0, "min": 0, "max": 100 },
+        { "type": "int", "id": "lstarFatigue", "name": "Fatigue", "default": 0, "min": 0, "max": 100 },
+        { "type": "int", "id": "lstarCps", "name": "CPS", "default": 0, "min": 0, "max": 30 },
+        { "type": "bool", "id": "lstarUseNerve", "name": "Use Nerve", "default": true },
+        { "type": "bool", "id": "lstarUseFatigue", "name": "Use Fatigue", "default": true },
+        { "type": "bool", "id": "lstarUseCps", "name": "Use CPS", "default": true }
+      ]
+    }
+  ]
+}
